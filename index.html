@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Den dansande elefanten</title>
+<meta name="claude:search" content="En lekfull hemsida med en tecknad elefant som dansar på en scen. Besökaren kan byta dansstil, ändra tempot och klicka på elefanten så att den trumpetar. Gul och turkos affischstil med spotlights och konfetti, som en cirkus- eller discoaffisch.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffb400">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Elsa dansar">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffb400,#13302f);--ink:light-dark(#0c3433,#fff4d6);--deep:light-dark(#0c3433,#0a1f1f);--on-deep:#fff4d6;--pink:#ff3d7f;--ele:light-dark(#9fb3bf,#a9bcc7);--ele2:light-dark(#7f95a3,#8aa0ad);--t:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:700 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:18px 0}
+nav b{font:800 24px "Baloo 2",sans-serif}
+nav div{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:inherit;font-weight:700;text-decoration:none}
+nav a:hover{text-decoration:underline}
+</style>
+<header class="w">
+<nav><b>Elsa dansar</b><div><a href="#scen">Scenen</a><a href="#steg">Dansstegen</a><a href="#om">Om Elsa</a></div></nav>
+</header>
+
+<style>
+#scen{padding:8px 0 48px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(40px,7vw,64px)}
+.hero p{max-width:34em}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+label{display:flex;gap:12px;align-items:center;font-weight:700}
+input[type=range]{width:200px;accent-color:var(--pink);height:44px}
+.stage{position:relative;background:var(--deep);border-radius:28px;aspect-ratio:1/1;max-height:640px;width:100%;overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.beam{transform-origin:top center;animation:sweep calc(3s/var(--t)) ease-in-out infinite alternate}
+.beam.b2{animation-delay:calc(-1.5s/var(--t))}
+@keyframes sweep{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.dot{animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-60px)}to{transform:translateY(720px)}}
+#ele{cursor:pointer}
+.el{transform-origin:300px 470px}
+.ear{transform-box:fill-box;transform-origin:80% 20%;animation:flap calc(.5s/var(--t)) ease-in-out infinite alternate}
+@keyframes flap{to{transform:rotate(-16deg) scaleX(.9)}}
+.trunk{transform-box:fill-box;transform-origin:50% 0;animation:swing calc(.8s/var(--t)) ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-22deg)}to{transform:rotate(26deg)}}
+.tail{transform-box:fill-box;transform-origin:0 0;animation:swing calc(.35s/var(--t)) ease-in-out infinite alternate}
+.leg{transform-box:fill-box;transform-origin:50% 0}
+/* Twist */
+.twist .el{animation:twist calc(.8s/var(--t)) ease-in-out infinite alternate}
+@keyframes twist{from{transform:rotate(-7deg) translateX(-18px)}to{transform:rotate(7deg) translateX(18px)}}
+.twist .l1,.twist .l3{animation:kick calc(.8s/var(--t)) ease-in-out infinite alternate}
+.twist .l2,.twist .l4{animation:kick calc(.8s/var(--t)) ease-in-out infinite alternate-reverse}
+@keyframes kick{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+/* Hopp */
+.hopp .el{animation:hop calc(.6s/var(--t)) cubic-bezier(.3,0,.4,1) infinite alternate}
+@keyframes hop{from{transform:translateY(0) scaleY(.94)}to{transform:translateY(-70px) scaleY(1.04)}}
+.hopp .leg{animation:tuck calc(.6s/var(--t)) ease-in-out infinite alternate}
+@keyframes tuck{to{transform:scaleY(.8)}}
+/* Disco */
+.disco .el{animation:disco calc(1.2s/var(--t)) ease-in-out infinite}
+@keyframes disco{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-20px) rotate(-6deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-20px) rotate(6deg)}}
+.disco .l1{animation:point calc(1.2s/var(--t)) ease-in-out infinite}
+@keyframes point{0%,100%{transform:rotate(0)}50%{transform:rotate(-55deg)}}
+.disco .l4{animation:kick calc(.6s/var(--t)) ease-in-out infinite alternate}
+.ball{animation:spin 4s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toot{animation:toot .25s ease-in-out 3}
+@keyframes toot{50%{transform:translate(6px,-6px) rotate(3deg)}}
+#bub{opacity:0;transition:opacity .2s}
+#bub.on{opacity:1}
+.cap{font-size:14px;margin-top:10px}
+</style>
+<main>
+<section id="scen" class="w">
+<div class="hero">
+<div>
+<h1>Elsa kan inte sluta dansa</h1>
+<p>Det här är scenen för världens mest taktfasta elefant. Välj ett danssteg, skruva upp tempot och klicka på Elsa om du vill höra henne trumpeta.</p>
+<div class="ctl" id="moves"></div>
+<label for="tempo">Tempo <input id="tempo" type="range" min="0.5" max="2.5" step="0.1" value="1"> <span id="tv">1,0×</span></label>
+<div class="ctl"><button id="pause" aria-pressed="false">Pausa dansen</button></div>
+</div>
+<div>
+<div class="stage" id="stage">
+<svg viewBox="0 0 600 600" aria-labelledby="st" role="img">
+<title id="st">En grå elefant som dansar på en scen under en discokula</title>
+<defs>
+<linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="dots"></g>
+<polygon class="beam" points="140,0 60,600 260,600" fill="url(#lg)"/>
+<polygon class="beam b2" points="460,0 340,600 540,600" fill="url(#lg)"/>
+<line x1="300" y1="0" x2="300" y2="44" stroke="#fff4d6" stroke-width="3"/>
+<g class="ball"><circle cx="300" cy="70" r="28" fill="#cfd8dc"/><path d="M272 70h56M300 42v56M278 54h44M278 86h44M286 44v52M314 44v52" stroke="#7f95a3" stroke-width="2"/><circle cx="290" cy="60" r="5" fill="#fff"/></g>
+<ellipse cx="300" cy="545" rx="250" ry="34" fill="#ff3d7f"/>
+<ellipse cx="300" cy="538" rx="250" ry="34" fill="#ffb400"/>
+<ellipse cx="300" cy="532" rx="150" ry="14" fill="#0c3433" opacity=".35"/>
+<g id="ele" class="twist" tabindex="0" role="button" aria-label="Klicka så trumpetar Elsa">
+<g class="el" id="el">
+ <path class="tail" d="M150 360 q-40 20 -36 64" stroke="var(--ele2)" stroke-width="8" fill="none" stroke-linecap="round"/>
+ <g class="leg l3"><rect x="180" y="400" width="52" height="118" rx="22" fill="var(--ele2)"/><rect x="178" y="500" width="56" height="18" rx="9" fill="#e8eef1"/></g>
+ <g class="leg l4"><rect x="330" y="400" width="52" height="118" rx="22" fill="var(--ele2)"/><rect x="328" y="500" width="56" height="18" rx="9" fill="#e8eef1"/></g>
+ <ellipse cx="270" cy="360" rx="135" ry="100" fill="var(--ele)"/>
+ <path d="M200 300 q60 -30 140 0 l-12 20 q-58 -24 -116 0z" fill="#ff3d7f"/>
+ <circle cx="250" cy="296" r="6" fill="#ffb400"/><circle cx="290" cy="294" r="6" fill="#ffb400"/>
+ <g class="leg l1"><rect x="208" y="410" width="54" height="112" rx="22" fill="var(--ele)"/><rect x="206" y="506" width="58" height="18" rx="9" fill="#e8eef1"/></g>
+ <g class="leg l2"><rect x="300" y="410" width="54" height="112" rx="22" fill="var(--ele)"/><rect x="298" y="506" width="58" height="18" rx="9" fill="#e8eef1"/></g>
+ <path d="M190 450 q80 40 170 0 l-6 26 q-80 30 -158 0z" fill="#ff3d7f"/>
+ <g transform="translate(395 250)">
+  <path class="ear" d="M-30 -60 q-90 -10 -80 70 q10 60 70 50z" fill="var(--ele2)"/>
+  <path class="ear" d="M-36 -46 q-62 -2 -56 52 q8 40 50 36z" fill="#f4a9bf"/>
+  <circle cx="0" cy="0" r="72" fill="var(--ele)"/>
+  <path class="trunk" d="M40 30 q30 60 10 120 q-6 20 14 22 q22 -2 16 -26 q12 -70 -10 -120z" fill="var(--ele)"/>
+  <path d="M26 46 q14 18 4 40" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <circle cx="22" cy="-14" r="10" fill="#0c3433"/><circle cx="26" cy="-18" r="3.5" fill="#fff"/>
+  <path d="M8 -36 q14 -8 28 0" stroke="#0c3433" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="-4" cy="18" r="10" fill="#ff7aa2" opacity=".6"/>
+  <path d="M-10 -66 l18 -40 l18 40z" fill="#ff3d7f"/><circle cx="8" cy="-108" r="8" fill="#ffb400"/>
+ </g>
+</g>
+<g id="bub"><rect x="420" y="120" width="150" height="56" rx="28" fill="#fff4d6"/><path d="M450 170 l-10 26 l30 -22z" fill="#fff4d6"/><text x="495" y="156" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="26" fill="#0c3433">Pruuut!</text></g>
+</g>
+</svg>
+</div>
+<p class="cap">Elsa är en påhittad figur, tecknad för den här sidan.</p>
+</div>
+</div>
+</section>
+
+<style>
+.band{background:var(--deep);color:var(--on-deep);padding:56px 0}
+.band h2,#om h2{font-size:clamp(32px,5vw,48px);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.card{background:rgba(255,244,214,.08);border-radius:22px;padding:24px}
+.card h3{font-size:30px;color:#ffb400;margin-bottom:8px}
+.card button{margin-top:12px;border-color:#ffb400;color:#ffb400}
+.bar{height:10px;border-radius:5px;background:rgba(255,244,214,.15);margin-top:10px}
+.bar i{display:block;height:100%;border-radius:5px;background:var(--pink)}
+.card small{font-size:14px;opacity:.8}
+</style>
+<section id="steg" class="band">
+<div class="w">
+<h2>Tre steg Elsa behärskar</h2>
+<div class="grid" id="cards"></div>
+</div>
+</section>
+
+<style>
+#om{padding:56px 0}
+#om .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:820px){#om .w{grid-template-columns:minmax(0,1fr)}}
+#om p{max-width:36em;margin:0 0 14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.facts div{border-top:3px solid var(--ink);padding-top:10px}
+.facts b{display:block;font:800 40px/1 "Baloo 2",sans-serif}
+</style>
+<section id="om">
+<div class="w">
+<div>
+<h2>Om Elsa</h2>
+<p>Elsa upptäckte dansen en regnig tisdag när radion råkade stå på. Sedan dess har hon inte stått still – inte ens när hon äter jordnötter.</p>
+<p>Hennes öron fungerar som extra armar när det svänger, och snabeln håller takten bättre än de flesta metronomer.</p>
+</div>
+<div class="facts">
+<div><b>4</b>dansande ben</div>
+<div><b>2</b>flaxande öron</div>
+<div><b>1</b>taktfast snabel</div>
+<div><b id="cnt">0</b>trumpetningar i dag</div>
+</div>
+</div>
+</section>
+</main>
+
+<style>
+footer{background:var(--pink);color:#0c3433;padding:28px 0;font-weight:700}
+footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+footer a{color:inherit}
+</style>
+<footer><div class="w"><span>Elsa dansar – en sida med ett enda syfte</span><a href="#scen">Tillbaka upp till scenen</a></div></footer>
+
+<script>
+{
+const moves=[
+ {id:'twist',n:'Twist',d:'Höfterna åt ena hållet, öronen åt det andra. Klassiskt och lite vickigt.',e:60},
+ {id:'hopp',n:'Hopp',d:'Alla fyra benen lämnar golvet samtidigt. Scenen har förstärkts för säkerhets skull.',e:90},
+ {id:'disco',n:'Disco',d:'Ena benet pekar mot discokulan medan resten gungar i takt.',e:75}
+];
+const ele=document.getElementById('ele'),root=document.documentElement;
+const btns=document.getElementById('moves'),cards=document.getElementById('cards');
+btns.innerHTML=moves.map(m=>`<button data-m="${m.id}" aria-pressed="${m.id==='twist'}">${m.n}</button>`).join('');
+cards.innerHTML=moves.map(m=>`<div class="card"><h3>${m.n}</h3><p>${m.d}</p><small>Ansträngning</small><div class="bar"><i style="width:${m.e}%"></i></div><button data-m="${m.id}">Se Elsa dansa ${m.n.toLowerCase()}</button></div>`).join('');
+function setMove(id,scroll){
+ ele.setAttribute('class',id);
+ btns.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===id));
+ if(scroll)document.getElementById('scen').scrollIntoView({behavior:'smooth'});
+}
+btns.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMove(b.dataset.m)});
+cards.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMove(b.dataset.m,true)});
+const tempo=document.getElementById('tempo'),tv=document.getElementById('tv');
+tempo.addEventListener('input',()=>{root.style.setProperty('--t',tempo.value);tv.textContent=(+tempo.value).toFixed(1).replace('.',',')+'×'});
+const pause=document.getElementById('pause'),svg=document.querySelector('.stage svg');
+pause.addEventListener('click',()=>{
+ const p=pause.getAttribute('aria-pressed')!=='true';
+ pause.setAttribute('aria-pressed',p);pause.textContent=p?'Fortsätt dansa':'Pausa dansen';
+ svg.querySelectorAll('*').forEach(n=>n.style.animationPlayState=p?'paused':'');
+});
+const bub=document.getElementById('bub'),el=document.getElementById('el'),cnt=document.getElementById('cnt');
+let n=0,tm;
+function toot(){
+ n++;cnt.textContent=n;
+ bub.classList.add('on');ele.classList.remove('toot');void ele.getBBox();ele.classList.add('toot');
+ clearTimeout(tm);tm=setTimeout(()=>{bub.classList.remove('on');ele.classList.remove('toot')},1200);
+ try{
+  const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();
+  o.type='sawtooth';o.frequency.setValueAtTime(220,a.currentTime);o.frequency.exponentialRampToValueAtTime(520,a.currentTime+.15);o.frequency.exponentialRampToValueAtTime(300,a.currentTime+.6);
+  g.gain.setValueAtTime(.001,a.currentTime);g.gain.exponentialRampToValueAtTime(.2,a.currentTime+.05);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.7);
+  o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.75);
+ }catch(_){}
+}
+ele.addEventListener('click',toot);
+ele.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toot()}});
+const cols=['#ff3d7f','#ffb400','#fff4d6','#5ee0d0'];
+document.getElementById('dots').innerHTML=Array.from({length:28},(_,i)=>{
+ const x=(i*53)%600,s=4+(i%4)*2,d=(4+(i%5)*1.3).toFixed(1),dl=(-(i*0.7)).toFixed(1);
+ return `<rect class="dot" x="${x}" y="0" width="${s}" height="${s}" rx="1" fill="${cols[i%4]}" style="animation-duration:${d}s;animation-delay:${dl}s"/>`;
+}).join('');
+}
+
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
